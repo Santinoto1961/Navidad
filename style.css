@@ -1,0 +1,250 @@
+/* ====== COLORES (cambialos acá si querés ajustar el tono) ====== */
+:root {
+  --bordo: #5c1424;
+  --bordo-claro: #7d1f35;
+  --verde: #0f3324;
+  --verde-claro: #1a4d38;
+  --dorado: #d9b873;
+  --crema: #f6ebd9;
+  --fondo: #1a0a10;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--crema);
+  background:
+    radial-gradient(ellipse at top, var(--bordo) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom, var(--verde) 0%, transparent 65%),
+    var(--fondo);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* ====== NIEVE (sutil) ====== */
+#nieve { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.copo {
+  position: absolute; top: -10px;
+  background: rgba(246, 235, 217, 0.7);
+  border-radius: 50%;
+  animation: caer linear infinite;
+}
+@keyframes caer {
+  to { transform: translateY(105vh) translateX(30px); }
+}
+
+/* ====== PORTADA ====== */
+.portada {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 3.5rem 1.25rem 1.5rem;
+}
+.para {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.6rem;
+  color: var(--dorado);
+}
+h1 {
+  font-weight: 600;
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin: 0.2rem 0 0.6rem;
+}
+.sub {
+  font-style: italic;
+  font-size: 1.25rem;
+  max-width: 34ch;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+.estado {
+  margin-top: 1.2rem;
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--dorado);
+  border-radius: 999px;
+  color: var(--dorado);
+  font-size: 1.05rem;
+}
+
+/* ====== PUERTAS (mosaico con celdas de tamaño definido) ====== */
+.calendario {
+  position: relative; z-index: 1;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: clamp(58px, 14.5vw, 92px);
+  gap: 8px;
+  max-width: 640px;
+  margin: 1.5rem auto 3rem;
+  padding: 0 1rem;
+}
+.calendario > li { display: block; min-width: 0; min-height: 0; }
+
+/* Posición de cada puerta (fila-inicio / col-inicio / fila-fin / col-fin).
+   Si querés mover o agrandar una, cambiá estos números. */
+.calendario .d1 { grid-area: 1/1/2/3; }
+.calendario .d2 { grid-area: 1/3/3/4; }
+.calendario .d3 { grid-area: 1/4/2/5; }
+.calendario .d4 { grid-area: 1/5/2/7; }
+.calendario .d5 { grid-area: 2/1/3/2; }
+.calendario .d6 { grid-area: 2/2/3/3; }
+.calendario .d7 { grid-area: 2/4/3/7; }
+.calendario .d8 { grid-area: 3/1/5/3; }
+.calendario .d9 { grid-area: 3/3/4/4; }
+.calendario .d10 { grid-area: 3/4/4/6; }
+.calendario .d11 { grid-area: 3/6/5/7; }
+.calendario .d12 { grid-area: 4/3/5/6; }
+.calendario .d13 { grid-area: 6/1/8/2; }
+.calendario .d14 { grid-area: 6/2/7/4; }
+.calendario .d15 { grid-area: 6/4/8/6; }
+.calendario .d16 { grid-area: 6/6/7/7; }
+.calendario .d17 { grid-area: 7/2/8/3; }
+.calendario .d18 { grid-area: 7/3/8/4; }
+.calendario .d19 { grid-area: 7/6/8/7; }
+.calendario .d20 { grid-area: 8/1/9/4; }
+.calendario .d21 { grid-area: 8/4/10/5; }
+.calendario .d22 { grid-area: 8/5/10/7; }
+.calendario .d23 { grid-area: 9/1/10/2; }
+.calendario .d24 { grid-area: 9/2/10/4; }
+.calendario .d25 { grid-area: 10/1/12/7; }
+.calendario .cartel { grid-area: 5/1/6/7; }
+
+.puerta {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  border: 1px solid var(--dorado);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: clamp(1.3rem, 5.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--dorado);
+  background: linear-gradient(160deg, var(--bordo-claro), var(--bordo));
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+/* colores que se alternan: bordó, verde y crema */
+.calendario li.c-verde .puerta { background: linear-gradient(160deg, var(--verde-claro), var(--verde)); }
+.calendario li.c-crema .puerta { background: var(--crema); color: var(--bordo); border-color: var(--bordo); }
+
+/* formas distintas según el tamaño */
+.calendario li.f-alta .puerta  { border-radius: 999px 999px 8px 8px; }   /* arco */
+.calendario li.f-ancha .puerta { border-radius: 8px 22px 8px 22px; }
+.calendario li.f-grande .puerta { border-radius: 22px; font-size: clamp(2.2rem, 10vw, 3.6rem); }
+.calendario li.f-final .puerta { border-radius: 26px 26px 8px 8px; font-size: clamp(2.4rem, 11vw, 4rem); }
+
+/* adorno chiquito en la esquina */
+.puerta .adorno { position: absolute; top: 5px; left: 8px; font-size: 0.7rem; opacity: 0.7; }
+
+.puerta:hover:not(:disabled),
+.puerta:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45); outline: none; }
+.puerta:focus-visible { outline: 2px solid var(--crema); outline-offset: 2px; }
+
+/* bloqueada */
+.puerta:disabled { cursor: not-allowed; filter: saturate(0.5) brightness(0.62); }
+.puerta:disabled::after { content: "🔒"; position: absolute; right: 6px; bottom: 4px; font-size: 0.75rem; }
+
+/* disponible hoy: late despacio */
+.puerta.hoy { animation: latido 2.4s ease-in-out infinite; box-shadow: 0 0 0 2px var(--crema); }
+@keyframes latido { 50% { box-shadow: 0 0 0 5px rgba(217, 184, 115, 0.55); } }
+
+/* ya abierta */
+.calendario li .puerta.abierta { background: transparent; color: var(--dorado); border: 1px dashed var(--dorado); opacity: 0.85; }
+.puerta.abierta::after { content: "♥"; position: absolute; right: 7px; bottom: 4px; font-size: 0.8rem; }
+
+/* cartel decorativo de la fila del medio */
+.calendario > li.cartel {
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.3rem, 5.5vw, 2rem);
+  color: var(--crema);
+  letter-spacing: 0.03em;
+  background: repeating-linear-gradient(135deg, var(--verde) 0 12px, var(--verde-claro) 12px 24px);
+  border: 1px solid var(--dorado);
+  border-radius: 6px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* ====== TARJETA ====== */
+.velo {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(10, 3, 6, 0.8);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 1.5rem 1rem;
+  overflow-y: auto;
+}
+.velo[hidden] { display: none; }
+
+.tarjeta {
+  position: relative;
+  width: 100%; max-width: 520px;
+  margin: auto;
+  padding: 2rem 1.5rem 1.6rem;
+  background: var(--crema);
+  color: #2b1a1a;
+  border: 6px solid var(--bordo);
+  outline: 1px solid var(--dorado);
+  outline-offset: -12px;
+  border-radius: 6px;
+  text-align: center;
+  animation: abrir 0.35s ease-out;
+}
+@keyframes abrir {
+  from { opacity: 0; transform: scale(0.92); }
+}
+
+.cerrar {
+  position: absolute; top: 14px; right: 14px;
+  width: 34px; height: 34px;
+  border: none; border-radius: 50%;
+  background: var(--verde); color: var(--crema);
+  font-size: 1rem; cursor: pointer;
+}
+.cerrar:focus-visible { outline: 2px solid var(--bordo); outline-offset: 2px; }
+
+.t-dia { font-family: "Dancing Script", cursive; font-size: 1.4rem; color: var(--bordo); }
+.tarjeta h2 { font-size: 2rem; line-height: 1.1; color: var(--verde); margin: 0.1rem 0 1rem; }
+
+.t-imagen, .t-video {
+  display: block; width: 100%;
+  max-height: 340px; object-fit: cover;
+  border-radius: 4px;
+  margin: 0 auto 1rem;
+  background: #ddd;
+}
+.t-video { background: #000; object-fit: contain; }
+.t-audio { width: 100%; margin: 0 0 1rem; }
+
+.t-texto {
+  font-size: 1.3rem;
+  line-height: 1.55;
+  text-align: left;
+  white-space: pre-line; /* respeta los saltos de línea que pongas */
+}
+.t-firma { margin-top: 1rem; font-family: "Dancing Script", cursive; font-size: 1.5rem; color: var(--bordo); }
+
+.pie {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 0 1rem 2.5rem;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 420px) {
+  .calendario { gap: 6px; padding: 0 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copo, .puerta.hoy, .tarjeta { animation: none; }
+}

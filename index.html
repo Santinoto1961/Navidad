@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendario de Navidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="nieve" aria-hidden="true"></div>
+
+  <header class="portada">
+    <p class="para" id="para"></p>
+    <h1 id="titulo"></h1>
+    <p class="sub" id="subtitulo"></p>
+    <p class="estado" id="estado"></p>
+  </header>
+
+  <main>
+    <ol class="calendario" id="calendario"></ol>
+  </main>
+
+  <footer class="pie" id="pie"></footer>
+
+  <!-- Ventana que se abre al tocar una puerta -->
+  <div class="velo" id="velo" hidden>
+    <article class="tarjeta" role="dialog" aria-modal="true" aria-labelledby="t-titulo">
+      <button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button>
+      <p class="t-dia" id="t-dia"></p>
+      <h2 id="t-titulo"></h2>
+      <img class="t-imagen" id="t-imagen" alt="">
+      <p class="t-texto" id="t-texto"></p>
+      <audio class="t-audio" id="t-audio" controls preload="none"></audio>
+      <video class="t-video" id="t-video" controls playsinline preload="none"></video>
+      <p class="t-firma" id="t-firma"></p>
+    </article>
+  </div>
+
+  <script src="datos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
